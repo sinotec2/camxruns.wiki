@@ -4,4 +4,4 @@
 ## table of contents 
 *     Overall view of run stream  
 *     [Input files preparation](https://github.com/sinotec2/camxruns/wiki/Input-files-preparations)
-*     GrAds diagrams for camxruns
+*     [GrAds diagrams for camxruns](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns)
