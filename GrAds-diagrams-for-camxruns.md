@@ -7,7 +7,7 @@ This tool transforms the CAMx AVRG formatted output file into the GrAds .dat fil
 ####[avrg2grads.f](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.f)    
 The arguments for avrg2grads are AVRG(CAMx result) NSPEC(# of spec in AVRG) HR(average hours in .ctl)   
 ####batch mode usage   
-The batch mode usage of avrg2grads and relavent [avrg2grads.gs] such as:
+The batch mode usage of avrg2grads and relavent [avrg2grads.gs](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.gs) such as:
 
 >`for i in 5 6;do `  
 `avrg2grads 1309_Hs.S.grd02LD $i 24;`   
