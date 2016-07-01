@@ -2,10 +2,17 @@
 *      [pdf_all](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#pdf_all)    
 
 
+***
+
 ###avrg2grads jobs
 This tool transforms the CAMx AVRG formatted output file into the GrAds .dat file and correlative .ctl file.   
 ####[avrg2grads.f](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.f)    
 The arguments for avrg2grads are AVRG(CAMx result) NSPEC(# of spec in AVRG) HR(average hours in .ctl)   
+####[avrg2grads.gs](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.gs)    
+It's a GrAds script with 3 arguments.   
+1.    the .dat(.ctl) file name root    
+2.    the speciese name(accordace with .ctl file)    
+3.    the plotting date(01~31)    
 ####batch mode usage   
 The batch mode usage of avrg2grads and relavent [avrg2grads.gs](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.gs) such as:
 
@@ -24,3 +31,5 @@ The resultant files are in PNG format and may convert and merge into pdf format 
 > `$pdf_all "$j" $MON$spe`    
 
 where `convert` is the linux kernel command and [`pdf_all`](https://github.com/sinotec2/camxruns/blob/master/pdf_all) is the pdf_merging script.   
+
+***
