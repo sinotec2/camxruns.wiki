@@ -1,6 +1,6 @@
 *      [shaded diagram(avrg2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#shaded-diagramavrg2grads-jobs)    
-*      [ovm2grads jobs](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#ovm2grads-jobs)    
-*      [ovm2grads_scat](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#ovm2grads_scat)    
+*      [ovm2grads jobs](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns/_edit#ovm2grads-jobs)    
+*      [ovm2grads_scat](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns/_edit#ovm2grads_scat)    
 
 
 ***
