@@ -40,7 +40,8 @@ Time series of air quality observation and simulation pairs
 ####successive excution(ovm2grads_all)    
 *    Using [`pick`](https://github.com/sinotec2/camxruns/blob/master/pick_avrg.f) to get the beginning and ending time/date and pass them into GrAds .ctl file.    
 *    `/cluster/bld/grads-2.0.2/bin/stnmap` is version and machine dependent
-*    after the epa.ctl file is done, `spec_all` must be used to generate the time series diagrams.
+*    after the epa.ctl file is done, `spec_all` must be used to generate the time series diagrams.    
+
 > for MP in {01..12};do    
 > cd 'con'$MP    
 > ln -f ../cwb_epa.csv cwb_epa.csv    
@@ -67,24 +68,24 @@ Time series of air quality observation and simulation pairs
 
 ####spec_all    
 Script for seccessive generation of time series plots of air quality.    
-> for i in {01..12};do
-> cd con$i
-> export MON=\``name_of_month` $i\`
-> for spe in so2 cmo ozn pmt nox p25 no2 voc;do
-> cp ../spec.gs.BLK spec.gs
-> for cmd in 3s/spe/$spe/ ;do
-> sed -i $cmd spec.gs
-> done
-> rm ?.pdf
-> `grads` -b -p -c 'run spec.gs'
-> for j in {1..6};do
-> convert $j.png $j.pdf
-> mv $j.png $spe"_"$j.png
-> done
-> `pdf_all` "?" $MON$spe
-> done
-> cd ..
-> done
+> for i in {01..12};do    
+> cd con$i    
+> export MON=\``name_of_month` $i\`    
+> for spe in so2 cmo ozn pmt nox p25 no2 voc;do    
+> cp ../spec.gs.BLK spec.gs    
+> for cmd in 3s/spe/$spe/ ;do    
+> sed -i $cmd spec.gs    
+> done    
+> rm ?.pdf    
+> `grads` -b -p -c 'run spec.gs'    
+> for j in {1..6};do    
+> convert $j.png $j.pdf    
+> mv $j.png $spe"_"$j.png    
+> done    
+> `pdf_all` "?" $MON$spe    
+> done    
+> cd ..    
+> done    
 
 
 ####ovm2grads_scat    
