@@ -6,7 +6,7 @@ The following script will help doing the monthly excecutions of CAMx. The script
 2.beginning year (2 digits)    
 3.month MM(2 digits,will direct to different directory of met. files)    
 4.root of CAMx run(will direct to different source file(s))    
-A ["BLANK" CAMx.in file](https://github.com/sinotec2/camxruns/blob/master/CAMx.in.BLANK) is copied to working directory and substitutions are `sed`'ed for certain items to fit the desired running. The other unchanged setting may not be touched for comparison purpose. Lastly, the main execution file `camx600i` is version and machine dependent and must be prepared precedingly.
+A ["BLANK" CAMx.in file](https://github.com/sinotec2/camxruns/blob/master/CAMx.in.BLANK) is copied to working directory and substitutions are `sed`'ed for certain items to fit the desired running. The other unchanged setting may not be touched for comparison purpose. Lastly, the main execution file `camx600i` is version and machine dependent and must be prepared beforehand.
 > \#new CAMx.in T/F YY MM ROOT    
 > MM=$3    
 > M1=\`expr$3 - 1\`    
