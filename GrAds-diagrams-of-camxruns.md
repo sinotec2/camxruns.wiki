@@ -88,6 +88,12 @@ Script for seccessive generation of time series plots of air quality.
 
 
 ####ovm2grads_scat    
-Scatter diagram of air quality observation and simulation pair    
+Scatter diagram of air quality observation and simulation pairs are plotted as a scatter diagram. The data flow is very similar to `ovm2grads`, but slightly different in the output files. The grads data files (.dat) for species may be different in length due to missing data. Since the time sequence is not mentioned in plotting process, only data values are output.
 
+Input files:
+
+
+ovm.dat
+hourly pairs of air quality data from Taiwan EPA AQ stations and CAMx simulations ###Output files:
+scat_SSS.dat
 ***
