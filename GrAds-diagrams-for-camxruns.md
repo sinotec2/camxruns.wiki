@@ -1,5 +1,6 @@
 *      [avrg2grads jobs](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#avrg2grads)    
-*      [pdf_all](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#pdf_all)    
+*      [ovm2grads](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#ovm2grads)    
+*      [ovm2grads_scat](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#ovm2grads_scat)    
 
 
 ***
@@ -31,5 +32,10 @@ The resultant files are in PNG format and may convert and merge into pdf format 
 > `$pdf_all "$j" $MON$spe`    
 
 where `convert` is the linux kernel command and [`pdf_all`](https://github.com/sinotec2/camxruns/blob/master/pdf_all) is the pdf_merging script.   
+
+###ovm2grads jobs    
+Time series of air quality observation and simulation pairs    
+####ovm2grads_scat    
+Scatter diagram of air quality observation and simulation pair    
 
 ***
