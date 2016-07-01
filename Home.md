@@ -5,7 +5,7 @@
 *     Overall view of run stream  
 *     [Input files preparation](https://github.com/sinotec2/camxruns/wiki/Input-files-preparations)
 *     [Running scripts](https://github.com/sinotec2/camxruns/wiki/Running-scripts)    
-*     [GrAds diagrams for camxruns](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns)    
+*     [GrAds diagrams of camxruns](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns)    
 *     [Resultant graphs, diagrams and tables](https://github.com/sinotec2/camxruns/wiki#resultant-graphs-diagrams-and-tables)
 
 ## resultant graphs, diagrams and tables
