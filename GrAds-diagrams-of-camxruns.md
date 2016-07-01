@@ -54,7 +54,7 @@ Time series of air quality observation and simulation pairs
 > export TIM=\`cat ovm2grds.result|tail -n1|awk '{print }'\`    
 > export frq=\`cat ovm2grds.result|tail -n1|awk '{print }'\`    
 > test $TIM -eq 746 && TIM="745"    
-> cp ../epa.ctl.BLK epa.ctl    
+> cp ../[epa.ctl.BLK](https://github.com/sinotec2/camxruns/blob/master/epa.ctl.BLK) epa.ctl    
 > for cmd in "s/YN/"$YN/ "s/MON/"$MON/ "s/DN/"$DN/ "s/HN/"$HN/ "s/TIM/"$TIM/ "s/frq/"$frq/ ;do    
 > sed -i $cmd epa.ctl    
 > done    
@@ -62,6 +62,7 @@ Time series of air quality observation and simulation pairs
 > `/cluster/bld/grads-2.0.2/bin/stnmap` -i epa.ctl |grep Invalid    
 > cd ..    
 > done    
+
 ####[spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK)    
 
 ####spec_all    
