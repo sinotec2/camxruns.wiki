@@ -3,6 +3,6 @@ Welcome to the camxruns wiki!
 [CAMx](http://www.camx.com/) is one of the meso- to regional-scale air quality model. The annual runing jobs are required by regulatory or academic reasons and the job descriptions are provided here. The implementation included preparation of input files, running scripts, post-processing of outputs and making graphs and tables of comparisons. Any questions and comments may be sent to sinotec2@gmail.com.
 
 ## table of contents 
-*     Overall view of run stream  
+*     [Overall view of run stream](https://github.com/sinotec2/camxruns/wiki/Input-files-preparations)  
 *     Input files preparation
 *
