@@ -6,6 +6,6 @@
 *     [Input files preparation](https://github.com/sinotec2/camxruns/wiki/Input-files-preparations)
 *     [GrAds diagrams for camxruns](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns)
 
-## Demo. result
+## resultant graphs, diagrams and tables
 [Annual Mean of PM2.5 over Taiwan(avrg2grads result)](https://github.com/sinotec2/camxruns/blob/master/31DEC2009PM25_Hs.png)    
 [Hourly pairs of observation and simulation O3 of Taiwan EPA stations(ovm2grads_scat result)](https://github.com/sinotec2/camxruns/blob/master/scat_OZN.png)
