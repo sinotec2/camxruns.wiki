@@ -33,7 +33,7 @@ A ["BLANK" CAMx.in file](https://github.com/sinotec2/camxruns/blob/master/CAMx.i
 The monthly runs will be ended at 20:00 in the last day and shifted to the new month. By following script the successive executions are done for a whole year.
 > nohup newCAMx.bs 0 10 01 $1   
 > for mm in {02..12};do   
-> nohup `newCAMx.bs` 1 10 $mm $1   
+> nohup [`newCAMx.bs`](https://github.com/sinotec2/camxruns/wiki/Running-scripts#newcamxbs) 1 10 $mm $1   
 > done    
 
 ##Checking the proceeding of running    
