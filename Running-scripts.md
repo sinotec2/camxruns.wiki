@@ -15,8 +15,8 @@ A ["BLANK" CAMx.in file](https://github.com/sinotec2/camxruns/blob/master/CAMx.i
 > test $M1 -eq 12 && YB=\`expr $2 - 1\`    
 > test $M1 -lt 10 && M1="0"$M1    
 > test $YB -lt 10 && YB="0"$YB    
-> DB=\`days_of_month $M1\`    
-> DE=\`days_of_month $MM\`    
+> DB=\`[`days_of_month`](https://github.com/sinotec2/camxruns/blob/master/days_of_month) $M1\`    
+> DE=\`[`days_of_month`](https://github.com/sinotec2/camxruns/blob/master/days_of_month) $MM\`    
 > cp [CAMx.in.BLANK](https://github.com/sinotec2/camxruns/blob/master/CAMx.in.BLANK) CAMx.in    
 > test $1 -eq 1 && \`sed -i '9s/LRST/true/'  CAMx.in\`    
 > test $1 -eq 0 && \`sed -i '9s/LRST/false/' CAMx.in\`    
@@ -27,7 +27,7 @@ A ["BLANK" CAMx.in file](https://github.com/sinotec2/camxruns/blob/master/CAMx.i
 > `camx600i`    
 > exit 0    
 
-`days_of_month` is a tiny script to obtain the number of days for specific month.    
+[`days_of_month`](https://github.com/sinotec2/camxruns/blob/master/days_of_month) is a tiny script to obtain the number of days for specific month.    
 
 ##Successive runs
 The monthly runs will be ended at 20:00 in the last day and shifted to the new month. By following script the successive executions are done for a whole year.
