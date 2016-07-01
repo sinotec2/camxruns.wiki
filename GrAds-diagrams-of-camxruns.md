@@ -50,7 +50,7 @@ Time series of air quality observation and simulation pairs
 > export MN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 3-4\`    
 > export DN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 5-6\`    
 > export HN=\``pick` $FILE|grep times|awk '{print }'|cut -c 1-2\`    
-> export MON=\``name_of_month` $MN\`    
+> export MON=\`[`name_of_month`](https://github.com/sinotec2/camxruns/blob/master/name_of_month) $MN\`    
 > `ovm2grads` > ovm2grds.result    
 > export TIM=\`cat ovm2grds.result|tail -n1|awk '{print }'\`    
 > export frq=\`cat ovm2grds.result|tail -n1|awk '{print }'\`    
@@ -63,6 +63,8 @@ Time series of air quality observation and simulation pairs
 > `/cluster/bld/grads-2.0.2/bin/stnmap` -i epa.ctl |grep Invalid    
 > cd ..    
 > done    
+
+Since the month name in GrAds is in 3-digit form (jan, feb,... dec), we need a tiny tool [`name_of_month`](https://github.com/sinotec2/camxruns/blob/master/name_of_month) to do the transformations.
 
 ####[spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK)    
 
