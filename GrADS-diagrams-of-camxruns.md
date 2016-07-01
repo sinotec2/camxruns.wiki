@@ -6,11 +6,11 @@
 ***
 
 ###shaded diagram(avrg2grads jobs)
-This tool transforms the CAMx AVRG formatted output file into the GrAds .dat file and correlative .ctl file.   
+This tool transforms the CAMx AVRG formatted output file into the GrADS .dat file and correlative .ctl file.   
 ####[avrg2grads.f](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.f)    
 The arguments for avrg2grads are AVRG(CAMx result) NSPEC(# of spec in AVRG) HR(average hours in .ctl)   
 ####[avrg2grads.gs](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.gs)    
-It's a GrAds script with 3 arguments.   
+It's a GrADS script with 3 arguments.   
 1.    the .dat(.ctl) file name root    
 2.    the speciese name(accordace with .ctl file)    
 3.    the plotting date(01~31)    
@@ -38,7 +38,7 @@ Time series of air quality observation and simulation pairs
 ####[ovm2grads.f](https://github.com/sinotec2/camxruns/blob/master/ovm2grads.f)    
 
 ####successive excution(ovm2grads_all)    
-*    Using [`pick`](https://github.com/sinotec2/camxruns/blob/master/pick_avrg.f) to get the beginning and ending time/date and pass them into GrAds .ctl file.    
+*    Using [`pick`](https://github.com/sinotec2/camxruns/blob/master/pick_avrg.f) to get the beginning and ending time/date and pass them into GrADS .ctl file.    
 *    `/cluster/bld/grads-2.0.2/bin/stnmap` is version and machine dependent
 *    after the epa.ctl file is done, `spec_all` must be used to generate the time series diagrams.    
 
@@ -64,7 +64,7 @@ Time series of air quality observation and simulation pairs
 > cd ..    
 > done    
 
-Since the month name in GrAds is in 3-digit form (jan, feb,... dec), we need a tiny tool [`name_of_month`](https://github.com/sinotec2/camxruns/blob/master/name_of_month) to do the transformations.
+Since the month name in GrADS is in 3-digit form (jan, feb,... dec), we need a tiny tool [`name_of_month`](https://github.com/sinotec2/camxruns/blob/master/name_of_month) to do the transformations.
 
 ####[spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK)    
 
