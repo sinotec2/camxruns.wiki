@@ -17,14 +17,14 @@ It's a GrAds script with 3 arguments.
 ####batch mode usage   
 The batch mode usage of avrg2grads and relavent [avrg2grads.gs](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.gs) such as:
 
->`for i in 5 6;do `  
-`avrg2grads 1309_Hs.S.grd02LD $i 24;`   
-`done`   
->`for i in 4G 4C 6C 4C4G 6C4G;do`    
-   `export a=$i'.S.grd02DM';`    
-       `grads -p -b -c 'run ../avrg2grads.gs '$a' O3 31';`    
-       `mv 31DEC2010O3.png 31DEC2010O3_$i.png;`    
-   `done`   
+>for i in 5 6;do   
+`avrg2grads` 1309_Hs.S.grd02LD $i 24;   
+done   
+>for i in 4G 4C 6C 4C4G 6C4G;do    
+   export a=$i'.S.grd02DM';    
+       `grads` -p -b -c 'run ../avrg2grads.gs '$a' O3 31';    
+       mv 31DEC2010O3.png 31DEC2010O3_$i.png;    
+   done   
 
 ####convert and merge PNG's
 The resultant files are in PNG format and may convert and merge into pdf format by using commands:
