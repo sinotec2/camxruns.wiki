@@ -1,4 +1,3 @@
-Welcome to the camxruns wiki!
 ##Running CAMx in the long term
 [CAMx](http://www.camx.com/) is one of the meso- to regional-scale air quality model. The annual runing jobs are required by regulatory or academic reasons and the job descriptions are provided here. The implementation included preparation of input files, running scripts, post-processing of outputs and making graphs and tables of comparisons. Any questions and comments may be sent to sinotec2@gmail.com.
 
