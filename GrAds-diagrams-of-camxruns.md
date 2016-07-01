@@ -1,11 +1,11 @@
-*      [avrg2grads jobs](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#avrg2grads)    
+*      [shaded diagram(avrg2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#avrg2grads)    
 *      [ovm2grads jobs](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#ovm2grads-jobs)    
 *      [ovm2grads_scat](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#ovm2grads_scat)    
 
 
 ***
 
-###avrg2grads jobs
+###shaded diagram(avrg2grads jobs)
 This tool transforms the CAMx AVRG formatted output file into the GrAds .dat file and correlative .ctl file.   
 ####[avrg2grads.f](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.f)    
 The arguments for avrg2grads are AVRG(CAMx result) NSPEC(# of spec in AVRG) HR(average hours in .ctl)   
