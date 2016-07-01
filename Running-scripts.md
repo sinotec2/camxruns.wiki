@@ -27,6 +27,8 @@ A ["BLANK" CAMx.in file](https://github.com/sinotec2/camxruns/blob/master/CAMx.i
 > `camx600i`    
 > exit 0    
 
+`days_of_month` is a tiny script to obtain the number of days for specific month.    
+
 ##Successive runs
 The monthly runs will be ended at 20:00 in the last day and shifted to the new month. By following script the successive executions are done for a whole year.
 > nohup newCAMx.bs 0 10 01 $1   
