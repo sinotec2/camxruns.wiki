@@ -1,5 +1,5 @@
 *      [avrg2grads jobs](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#avrg2grads)    
-*      [ovm2grads](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#ovm2grads)    
+*      [ovm2grads jobs](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#ovm2grads-jobs)    
 *      [ovm2grads_scat](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-for-camxruns/_edit#ovm2grads_scat)    
 
 
@@ -35,6 +35,56 @@ where `convert` is the linux kernel command and [`pdf_all`](https://github.com/s
 
 ###ovm2grads jobs    
 Time series of air quality observation and simulation pairs    
+####[ovm2grads.f](https://github.com/sinotec2/camxruns/blob/master/ovm2grads.f)    
+
+####successive excution(ovm2grads_all)    
+*    Using [`pick`](https://github.com/sinotec2/camxruns/blob/master/pick_avrg.f) to get the beginning and ending time/date and pass them into GrAds .ctl file.    
+*    `/cluster/bld/grads-2.0.2/bin/stnmap` is version and machine dependent
+*    after the epa.ctl file is done, `spec_all` must be used to generate the time series diagrams.
+> for MP in {01..12};do    
+> cd 'con'$MP    
+> ln -f ../cwb_epa.csv cwb_epa.csv    
+> FILE=10$MP"_Hs.S.grd02"    
+> export YN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 1-2\`    
+> export MN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 3-4\`    
+> export DN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 5-6\`    
+> export HN=\``pick` $FILE|grep times|awk '{print }'|cut -c 1-2\`    
+> export MON=\``name_of_month` $MN\`    
+> `ovm2grads` > ovm2grds.result    
+> export TIM=\`cat ovm2grds.result|tail -n1|awk '{print }'\`    
+> export frq=\`cat ovm2grds.result|tail -n1|awk '{print }'\`    
+> test $TIM -eq 746 && TIM="745"    
+> cp ../epa.ctl.BLK epa.ctl    
+> for cmd in "s/YN/"$YN/ "s/MON/"$MON/ "s/DN/"$DN/ "s/HN/"$HN/ "s/TIM/"$TIM/ "s/frq/"$frq/ ;do    
+> sed -i $cmd epa.ctl    
+> done    
+> echo $MP    
+> `/cluster/bld/grads-2.0.2/bin/stnmap` -i epa.ctl |grep Invalid    
+> cd ..    
+> done    
+####[spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK) 
+####spec_all    
+Script for seccessive generation of time series plots of air quality. 
+> for i in {01..12};do
+> cd con$i
+> export MON=\``name_of_month` $i\`
+> for spe in so2 cmo ozn pmt nox p25 no2 voc;do
+> cp ../spec.gs.BLK spec.gs
+> for cmd in 3s/spe/$spe/ ;do
+> sed -i $cmd spec.gs
+> done
+> rm ?.pdf
+> `grads` -b -p -c 'run spec.gs'
+> for j in {1..6};do
+> convert $j.png $j.pdf
+> mv $j.png $spe"_"$j.png
+> done
+> `pdf_all` "?" $MON$spe
+> done
+> cd ..
+> done
+
+
 ####ovm2grads_scat    
 Scatter diagram of air quality observation and simulation pair    
 
