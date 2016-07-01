@@ -1,6 +1,6 @@
 *      [shaded diagram(avrg2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#shaded-diagramavrg2grads-jobs)    
-*      [ovm2grads jobs](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#ovm2grads-jobs)    
-*      [ovm2grads_scat](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns/_edit#ovm2grads_scat)    
+*      [time series diagram(ovm2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#time-series-diagramovm2grads-jobs)    
+*      [scatter diagram(ovm2grads_scat)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns/_edit#scatter-diagramovm2grads_scat)    
 
 
 ***
@@ -33,7 +33,7 @@ The resultant files are in PNG format and may convert and merge into pdf format 
 
 where `convert` is the linux kernel command and [`pdf_all`](https://github.com/sinotec2/camxruns/blob/master/pdf_all) is the pdf_merging script.   
 
-###ovm2grads jobs    
+###time series diagram(ovm2grads jobs)    
 Time series of air quality observation and simulation pairs    
 ####[ovm2grads.f](https://github.com/sinotec2/camxruns/blob/master/ovm2grads.f)    
 
@@ -90,7 +90,7 @@ Script for seccessive generation of time series plots of air quality.
 > done    
 
 
-####ovm2grads_scat    
+###scatter diagram(ovm2grads_scat)    
 Scatter diagram of air quality observation and simulation pairs are plotted as a scatter diagram. The data flow is very similar to `ovm2grads`, but slightly different in the output files. The grads data files (.dat) for species may be different in length due to missing data. Since the time sequence is not mentioned in plotting process, only data values are output.
 
 Input files:
