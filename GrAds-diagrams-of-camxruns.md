@@ -62,9 +62,10 @@ Time series of air quality observation and simulation pairs
 > `/cluster/bld/grads-2.0.2/bin/stnmap` -i epa.ctl |grep Invalid    
 > cd ..    
 > done    
-####[spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK) 
+####[spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK)    
+
 ####spec_all    
-Script for seccessive generation of time series plots of air quality. 
+Script for seccessive generation of time series plots of air quality.    
 > for i in {01..12};do
 > cd con$i
 > export MON=\``name_of_month` $i\`
