@@ -12,7 +12,7 @@
 
 ###Overall view of run stream    
 Under the specific year, the structure of IO data directories may be looked like:    
-> emis/   \<- area sources    
+> [emis](https://github.com/sinotec2/camxruns/wiki/emis)/   \<- area sources    
 > ICBC/   \<- initials and boundaries    
 > input/  \<- parameters    
 > met/    \<- met data(by month, mmMM/YYMMdD.??)    
