@@ -12,11 +12,11 @@
 雖然很多檔案本身具有年代的標記，但背景排放檔案的時間解析度顯然無法配合，無法有每一年(月)的檔案，因此執行系統架構乃以年度區分，其下按照IO資料的內容分列於各目錄，看起來如下：    
 > emis/   \<- 地面源檔案，與當地污染源有關檔案，此處主要依據[REAS](https://www.nies.go.jp/REAS/)及[TEDS資料庫](http://teds.epa.gov.tw/new_main2-0-1.htm)    
 > ICBC/   \<- 初始及邊界條件，應用[Mozart4模式](https://www2.acom.ucar.edu/gcm/mozart)輸出成果    
-> input/  \<- 化學參數，均為CAMx網站提供的內設值。    
+> input/  \<- 化學參數，均為[CAMx網站](http://www.camx.com/) 提供的內設值。    
 > met/    \<- 逐月氣象條件，此處為MM5全年逐月模擬結果轉接而來(mmMM/YYMMdD.??)    
 > output/ -> 逐月模擬結果(./conMM/YYMM_ROOT)    
-> ptse/   \<- 點污染源排放檔案，依據TEDS資料庫    
-> toms/   \<- 臭氧垂直柱數據資料    
+> ptse/   \<- 點污染源排放檔案，依據[TEDS資料庫](http://teds.epa.gov.tw/new_main2-0-1.htm)    
+> toms/   \<- [臭氧垂直柱數據資料](http://www.nasa.gov/mission_pages/aura/spacecraft/omi.html)    
 > tuv/    \<- tuv光學參數    
 
 檔案系統命名方式，YY為2碼年代、MM為2碼月份01~12、D為模擬範圍層數(台灣為中心1~4層)、ROOT則為個案名稱，應用在排放量與結果檔案之命名。按月份存取的原因，主要是因為[法規](http://ivy5.epa.gov.tw/epalaw/search/LordiDispFull.aspx?ltype=04&lname=1860)要求之最低模擬時間期程，以及成果展現均以月為期程。outputs目錄下除con01~con12為結果產出檔案存放位置之外，還有各季及全年目錄，以方便進行各季及全年結果處理作業:    
