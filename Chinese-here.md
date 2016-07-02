@@ -10,8 +10,8 @@
 
 ###執行系統檔案架構    
 雖然很多檔案本身具有年代的標記，但背景排放檔案的時間解析度顯然無法配合，無法有每一年(月)的檔案，因此執行系統架構乃以年度區分，其下按照IO資料的內容分列於各目錄，看起來如下：    
-> emis/   \<- 地面源檔案，與當地污染源有關檔案，此處主要依據REAS及TEDS資料庫    
-> ICBC/   \<- 初始及邊界條件，應用Mozart4模式輸出成果    
+> emis/   \<- 地面源檔案，與當地污染源有關檔案，此處主要依據[REAS](https://www.nies.go.jp/REAS/)及[TEDS資料庫](http://teds.epa.gov.tw/new_main2-0-1.htm)    
+> ICBC/   \<- 初始及邊界條件，應用[Mozart4模式](https://www2.acom.ucar.edu/gcm/mozart)輸出成果    
 > input/  \<- 化學參數，均為CAMx網站提供的內設值。    
 > met/    \<- 逐月氣象條件，此處為MM5全年逐月模擬結果轉接而來(mmMM/YYMMdD.??)    
 > output/ -> 逐月模擬結果(./conMM/YYMM_ROOT)    
@@ -30,8 +30,8 @@
 > Summer/    
 > Winter/    
 
-各季目錄下以軟連結(soft-links)將季各月結果連結到目錄下、如春季為MAM、夏季為JJA、秋季為SON、冬季為DJF。如果季節定義有別於此，可以自行增減。   
+各季目錄下以軟連結(soft-links)將季各月結果連結到目錄下、各季定義也是按照[模式規範](http://ivy5.epa.gov.tw/epalaw/search/LordiDispFull.aspx?ltype=04&lname=1860)，春季為MAM、夏季為JJA、秋季為SON、冬季為DJF。如果季節定義有別於此，可以自行增減。   
 
-### resultant graphs, diagrams and tables
+###結果範例
 [Annual Mean of PM2.5 over Taiwan(avrg2grads result)](https://github.com/sinotec2/camxruns/blob/master/31DEC2009PM25_Hs.png)    
 [Hourly pairs of observation and simulation O3 of Taiwan EPA stations(ovm2grads_scat result)](https://github.com/sinotec2/camxruns/blob/master/scat_OZN.png)
