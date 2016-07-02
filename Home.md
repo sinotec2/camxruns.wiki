@@ -1,6 +1,8 @@
 ##Running CAMx in the long term
-[CAMx](http://www.camx.com/) is one of the meso- to regional-scale air quality model. The annual running jobs are usually required by regulatory or academic purposes. The job descriptions are provided here. The implementation included preparation of input files, running scripts, post-processing of outputs and making graphs(sp. [GrADS](http://cola.gmu.edu/grads/) diagrams) and tables of comparisons. Any questions and comments may be sent to sinotec2@gmail.com.
-###[Chinese here(https://github.com/sinotec2/camxruns/wiki/Chinese-here)
+[CAMx](http://www.camx.com/) is one of the meso- to regional-scale air quality model. The annual running jobs are usually required by regulatory or academic purposes. The job descriptions are provided here. The implementation included preparation of input files, running scripts, post-processing of outputs and making graphs(sp. [GrADS](http://cola.gmu.edu/grads/) diagrams) and tables of comparisons. Any questions and comments may be sent to sinotec2@gmail.com.    
+
+####[(Chinese here)](https://github.com/sinotec2/camxruns/wiki/Chinese-here)    
+
 ## table of contents 
 *     Overall view of run stream   
 *     [Input files preparation](https://github.com/sinotec2/camxruns/wiki/Input-files-preparations)
