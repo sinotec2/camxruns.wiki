@@ -10,7 +10,7 @@
  formatted output file into the GrADS .dat file and correlative .ctl file.   
 ####[avrg2grads.f](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.f)    
 CAMx模式輸出結果即使經後處理(整併VOCs、PM10及PM2.5項目)，仍然不能直接用以繪製GrADS圖形，因為GrADS(.dat檔)有其自訂資料格式，並不接受CAMx的 AVRG格式。除此之外，GrADS使用的座標系統是經緯度，不接受其他的座標系統，時間表示方式也與一般不同，因此需進行轉換。    
-avrg2grads程式需要三個引數，分別是AVRG檔名(CAMx結果), iSPEC(欲繪製的空氣品質項目在AVRG檔案內的順序，可經由`pick`指令先行得知) iHR(小時數，.ctl內需要知道每2筆數據之間是以多長時間作間隔頻率)。   
+avrg2grads程式需要三個引數，分別是AVRG檔名(CAMx結果), iSPEC(欲繪製的空氣品質項目在AVRG檔案內的順序，可經由[`pick AVRG`](https://github.com/sinotec2/camxruns/blob/master/pick_avrg.f)指令先行得知) iHR(小時數，.ctl內需要知道每2筆數據之間是以多長時間作間隔頻率)。   
 ####[avrg2grads.gs](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.gs)    
 此一通用之GrADS程式有三個引數，與前述程式類似，但需要輸入完整的檔案及空氣品質項目變數名稱.   
 1.    欲繪製的圖檔(.ctl)同前述CAMx結果AVRG格式的檔名字根   
@@ -28,15 +28,42 @@ done
    done   
 
 ####convert and merge PNG's
-如果逐時繪製地面濃度等值圖，全年下來檔案個數就很可觀了，再加上不同污染項目，檔案管理會是一個問題。此時可以應用convert和gs兩個指令：
+如果逐時繪製地面濃度等值圖，全年下來檔案個數就很可觀了，再加上不同污染項目，檔案管理會是一個問題。此時可以應用`convert`和`gs`兩個指令予以轉換再整併：
 > `$convert $j.png $j.pdf`    
 > `$pdf_all "$j" $MON$spe`    
 
-where `convert` is the linux kernel command and [`pdf_all`](https://github.com/sinotec2/camxruns/blob/master/pdf_all) is the pdf_merging script.   
+[`pdf_all`](https://github.com/sinotec2/camxruns/blob/master/pdf_all)是應用`gs`的批次檔，而`convert`和`gs`則都是linux系統一般常見的指令。   
 
-###time series diagram(ovm2grads jobs)    
-Time series of air quality observation and simulation pairs    
+###時序圖(ovm2grads jobs)    
+測站點位置模擬結果與實測值的比較，在模式模擬作業品質的確認程序中是很重要的，對於長期模擬更是如此。經由先前執行的[AvrgvsObs.f](),程式會將每一站同一時間的所有觀測與模擬值列成一個大表(ovm.dat)，ovm2grads程式則將其轉成GrADS點狀資料格式，再以月為單位，繪製每一個測站的時序圖。    
+作業流程為：資料轉換(準備.dat及.ctl)→準備.gs→執行繪圖批次檔→整併圖檔成為pdf。依序說明如下：
 ####[ovm2grads.f](https://github.com/sinotec2/camxruns/blob/master/ovm2grads.f)    
+GrADS平面資料檔與點狀資料檔的格式有很大的差異，主要在於存取的方式，前者為：    
+>      OPEN(12,file='...',action='write',form='unformatted',access='direct',    
+     & recl=NOXG*NOYG,status='unknown')    
+
+，檔案是以批次記錄方式直接存取，一個recl長度設成平面所有格點數。後者則為循序存取：    
+>      open(21,file='stn2grads.dat',form='unformatted',    
+     &status='unknown' ,access='stream')    
+
+二者不能互用。此外在資料內容上也有很大的差異:    
+>     nlev=1    
+      nflag=1    
+      Atime=0    
+      itime=0    
+      ifreq=3    
+      DO it=1,ntime,ifreq    
+      DO JS=1,NST    
+      if(lstn(js).eq.0)cycle    
+      write(stn,'(I3.3,A4)')isq(JS)!,A4(JS)    
+      !if(it.eq.1)print*,stn    
+      write(21)stn,y(JS),x(JS),Atime,nlev,nflag,((var(i,j,js,it),i=1,2),j=1,8)    
+      ENDDO ! LOOP FOR STATION    
+      write(21)stn,0.0,0.0,0.0,0,0    
+      itime=itime+1    
+      ENDDO !LOOP FOR DAY    
+99    print*,itime, ifreq    
+
 
 ####successive excution(ovm2grads_all)    
 *    Using [`pick`](https://github.com/sinotec2/camxruns/blob/master/pick_avrg.f) to get the beginning and ending time/date and pass them into GrADS .ctl file.    
