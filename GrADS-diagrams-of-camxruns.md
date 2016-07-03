@@ -67,7 +67,9 @@ Time series of air quality observation and simulation pairs
 Since the month name in GrADS is in 3-digit form (jan, feb,... dec), we need a tiny tool [`name_of_month`](https://github.com/sinotec2/camxruns/blob/master/name_of_month) to do the transformations.
 
 ####[spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK)    
-
+The following assignment of air quality species is substituted by calling script.    
+> 3 SPE=spe    
+spe may be so2 cmo ozn pmt nox p25 no2 voc, according to epa.ctl variance names.    
 ####spec_all    
 Script for seccessive generation of time series plots of air quality.    
 > for i in {01..12};do    
@@ -91,7 +93,7 @@ Script for seccessive generation of time series plots of air quality.
 
 
 ###scatter diagram(ovm2grads_scat)    
-Scatter diagram of air quality observation and simulation pairs are plotted as a scatter diagram. The data flow is very similar to `ovm2grads`, but slightly different in the output files. The grads data files (.dat) for species may be different in length due to missing data. Since the time sequence is not mentioned in plotting process, only data values are output.
+Scatter diagram of air quality observation and simulation pairs are plotted as a scatter diagram. The data flow is very similar to `ovm2grads`, but slightly different in the output files. The grads data files (.dat) for species may be different in length due to missing data. Since the time sequence is not mentioned in plotting process, only data values are output. The variance name is stored in the file name(both .dat and .ctl files)
 
 Input files:
 
