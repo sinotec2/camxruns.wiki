@@ -1,7 +1,7 @@
 *      [shaded diagram(avrg2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#shaded-diagramavrg2grads-jobs)    
 *      [time series diagram(ovm2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#time-series-diagramovm2grads-jobs)    
 *      [scatter diagram(ovm2grads_scat)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#scatter-diagramovm2grads_scat)    
-
+*      [Chinese here]()
 
 ***
 
@@ -97,23 +97,23 @@ Scatter diagram of air quality observation and simulation pairs are plotted as a
 ####ovm2grads_scat.f    
 Each species of air quality is stored into specific output files which names are such as ovm2grads_**SPE**.dat and scat_**SPE**.ctl, where **SPE** may be SO2, CMO ... or NMH.    
 ####scat.gs
-Same structure as spec.gs, the **spe** is substituted to different species names. The following generic script is controlling the plotting process.    
+Slightly different as spec.gs in structure, the **spe** is looping for different species names in the .gs not in script. Only name of month is substituted. The following generic script is controlling the plotting process.    
 ####scat_all    
 >[kuang@master con10]$ cat ../scat_all    
 for mn in {01..12};do    
 cd con$mn    
-ovm2grads_scat    
+`ovm2grads_scat    `
 cp ../scat.gs.BLK scat.gs    
 export name=`name_of_month $mn`    
 TE=$MD    
 for cmd in "s/\$MON/"$name"/" ;do    
 sed -i $cmd scat.gs    
 done    
-grads -b -p -c 'run scat.gs'    
+`grads `-b -p -c 'run scat.gs'    
 for i in SO2 CMO OZN PMT P25 NO2 NMH;do    
 convert scat_$i.png scat_$i.pdf    
 done    
-pdf_all "scat_*" scat$name    
+`pdf_all `"scat_*" scat$name    
 cd ..    
 done    
 pdf_all "con??/scat???" scat
