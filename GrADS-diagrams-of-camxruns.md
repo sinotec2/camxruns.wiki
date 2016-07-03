@@ -68,8 +68,9 @@ Since the month name in GrADS is in 3-digit form (jan, feb,... dec), we need a t
 
 ####[spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK)    
 The following assignment of air quality species is substituted by calling script.    
-> 3 SPE=spe    
-spe may be so2 cmo ozn pmt nox p25 no2 voc, according to epa.ctl variance names.    
+> 3 SPE=****spe****    
+
+**spe** may be so2 cmo ozn pmt nox p25 no2 voc, according to epa.ctl variance names.    
 ####spec_all    
 Script for seccessive generation of time series plots of air quality.    
 > for i in {01..12};do    
@@ -77,7 +78,7 @@ Script for seccessive generation of time series plots of air quality.
 > export MON=\``name_of_month` $i\`    
 > for spe in so2 cmo ozn pmt nox p25 no2 voc;do    
 > cp ../spec.gs.BLK spec.gs    
-> for cmd in 3s/spe/$spe/ ;do    
+> for cmd in 3s/****spe****/$spe/ ;do    
 > sed -i $cmd spec.gs    
 > done    
 > rm ?.pdf    
@@ -91,14 +92,30 @@ Script for seccessive generation of time series plots of air quality.
 > cd ..    
 > done    
 
-
 ###scatter diagram(ovm2grads_scat)    
-Scatter diagram of air quality observation and simulation pairs are plotted as a scatter diagram. The data flow is very similar to `ovm2grads`, but slightly different in the output files. The grads data files (.dat) for species may be different in length due to missing data. Since the time sequence is not mentioned in plotting process, only data values are output. The variance name is stored in the file name(both .dat and .ctl files)
+Scatter diagram of air quality observation and simulation pairs are plotted as a scatter diagram. The data flow is very similar to `ovm2grads`, but slightly different in the output files. The grads data files (.dat) for species may be different in length due to missing data. Since the time sequence is not mentioned in plotting process, only data values are output. The variance name is stored in the file name(both .dat and .ctl files)    
+####ovm2grads_scat.f    
+Each species of air quality is stored into specific output files which names are such as ovm2grads_**SPE**.dat and scat_**SPE**.ctl, where **SPE** may be SO2, CMO ... or NMH.    
+####scat.gs
+Same structure as spec.gs, the **spe** is substituted to different species names. The following generic script is controlling the plotting process.    
+####scat_all    
+>[kuang@master con10]$ cat ../scat_all    
+for mn in {01..12};do    
+cd con$mn    
+ovm2grads_scat    
+cp ../scat.gs.BLK scat.gs    
+export name=`name_of_month $mn`    
+TE=$MD    
+for cmd in "s/\$MON/"$name"/" ;do    
+sed -i $cmd scat.gs    
+done    
+grads -b -p -c 'run scat.gs'    
+for i in SO2 CMO OZN PMT P25 NO2 NMH;do    
+convert scat_$i.png scat_$i.pdf    
+done    
+pdf_all "scat_*" scat$name    
+cd ..    
+done    
+pdf_all "con??/scat???" scat
 
-Input files:
 
-
-ovm.dat
-hourly pairs of air quality data from Taiwan EPA AQ stations and CAMx simulations ###Output files:
-scat_SSS.dat
-***
