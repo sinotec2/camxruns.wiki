@@ -6,10 +6,10 @@
 ***
 
 ###等值圖(avrg2grads jobs)    
-基本上，作業流程為：資料轉換(準備.dat及.ctl)→準備.gs→執行繪圖批次檔→整併圖檔成為pdf。依序說明如下：    
- formatted output file into the GrADS .dat file and correlative .ctl file.   
+基本上，GrADS圖檔的作業流程為：資料轉換(準備.dat及.ctl)→準備.gs→執行繪圖批次檔→整併圖檔成為pdf。依序說明如下：    
+  
 ####[avrg2grads.f](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.f)    
-CAMx模式輸出結果即使經後處理(整併VOCs、PM10及PM2.5項目)，仍然不能直接用以繪製GrADS圖形，因為GrADS(.dat檔)有其自訂資料格式，並不接受CAMx的 AVRG格式。除此之外，GrADS使用的座標系統是經緯度，不接受其他的座標系統，時間表示方式也與一般不同，因此需進行轉換。    
+CAMx模式輸出結果即使經後處理(整併VOCs、PM10及PM2.5項目)，仍然不能直接用以繪製GrADS圖形，因為GrADS(.dat檔)有其自訂資料格式，並不接受CAMx的 [AVRG格式]()。除此之外，GrADS使用的座標系統是經緯度，不接受其他的座標系統，時間表示方式也與一般不同，因此需進行轉換。    
 avrg2grads程式需要三個引數，分別是AVRG檔名(CAMx結果), iSPEC(欲繪製的空氣品質項目在AVRG檔案內的順序，可經由[`pick AVRG`](https://github.com/sinotec2/camxruns/blob/master/pick_avrg.f)指令先行得知) iHR(小時數，.ctl內需要知道每2筆數據之間是以多長時間作間隔頻率)。   
 ####[avrg2grads.gs](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.gs)    
 此一通用之GrADS程式有三個引數，與前述程式類似，但需要輸入完整的檔案及空氣品質項目變數名稱.   
