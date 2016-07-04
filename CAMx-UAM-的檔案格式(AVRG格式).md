@@ -60,20 +60,20 @@ nx,ny:東西向、南北向網格點數
 namvar: character*4(10,nvar) array變數名稱    
 
 ##時間相關之數據    
-前述不隨時間改變的檔頭與設定之後，則為資料檔本身，包括隨時間重複的2筆數據，第1筆為資料之日期時間，第2筆為檔頭所定義的4維數據陣列。    
->Loop from it = 1 to number of time frame
-ibdate,btime,iedate,etime    
+前述不隨時間改變的檔頭與設定之後，則為資料檔本身，包括隨時間重複的2組數據，第1組只有1筆，為資料之日期時間，第2組有nvar X nz筆，為檔頭所定義的5維數據陣列。    
+>Loop from it = 1 to number of time frame    
+>>ibdate,btime,iedate,etime    
 Loop from l = 1 to nvar variables:    
-Loop from k = 1 to nz layers:    
-ione,namvar(l),((var(i,j,k,l,it),i=1,nx),j=1,ny)    
+>>>Loop from k = 1 to nz layers:    
+>>>>ione,namvar(l),((var(i,j,k,l,it),i=1,nx),j=1,ny)    
 
-####第1筆紀錄：4維數據陣列平均時間的起迄時間    
+####第1組(筆)紀錄：特定時間框架下4維數據陣列平均時間的起迄時間    
 ibdate Integer 開始日期 (YYJJJ)    
 btime Real 開始時間 (e.g., 1:30 PM = 13.5)    
 iedate Integer 結束日期(YYJJJ)    
 etime Real 結束時間 (e.g., 1:30 PM = 13.5)    
 
-####第2筆紀錄：4維數據陣列    
+####第2組紀錄：前述時間框架下之4維數據陣列，共重覆nvar x nz筆    
 ione: Integer =1(格式確認用)
 namvar: character*4(10,nvar) array變數名稱    
 var: Real, 數據陣列    
