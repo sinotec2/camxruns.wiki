@@ -64,6 +64,7 @@ GrADS平面資料檔與點狀資料檔的格式有很大的差異，主要在於
       ENDDO !LOOP FOR DAY    
 99    print*,itime, ifreq    
 
+第三，雖然GrADS可以在.ctl檔案內指定二進位檔是大端序檔案(byteswapped)，或是小端序檔案(內設)，前述avrg2grads即在程式中將byteswapped寫入.ctl檔案。然而在處理測站測值資料檔過程中，因必須使用stmap程式處理測站座標，因此資料檔必須以小端序方式儲存，ovm2grads程式不可以用`ifort -convert big_endian`編譯。    
 
 ####successive excution(ovm2grads_all)    
 *    批次檔應用 [`pick`](https://github.com/sinotec2/camxruns/blob/master/pick_avrg.f)指令取得檔案的起迄日期及時間，並將此二資訊傳到GrADS .ctl檔內。    
@@ -71,36 +72,37 @@ GrADS平面資料檔與點狀資料檔的格式有很大的差異，主要在於
 *    一旦 epa.ctl修正好 ,可以使用`spec_all` 產生所有空氣品質項目的時序圖。    
 
 > for MP in {01..12};do    
-> cd 'con'$MP    
-> ln -f ../cwb_epa.csv cwb_epa.csv    
-> FILE=10$MP"_Hs.S.grd02"    
-> export YN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 1-2\`    
-> export MN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 3-4\`    
-> export DN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 5-6\`    
-> export HN=\``pick` $FILE|grep times|awk '{print }'|cut -c 1-2\`    
-> export MON=\`[`name_of_month`](https://github.com/sinotec2/camxruns/blob/master/name_of_month) $MN\`    
-> `ovm2grads` > ovm2grds.result    
-> export TIM=\`cat ovm2grds.result|tail -n1|awk '{print }'\`    
-> export frq=\`cat ovm2grds.result|tail -n1|awk '{print }'\`    
-> test $TIM -eq 746 && TIM="745"    
-> cp ../[epa.ctl.BLK](https://github.com/sinotec2/camxruns/blob/master/epa.ctl.BLK) epa.ctl    
-> for cmd in "s/YN/"$YN/ "s/MON/"$MON/ "s/DN/"$DN/ "s/HN/"$HN/ "s/TIM/"$TIM/ "s/frq/"$frq/ ;do    
-> sed -i $cmd epa.ctl    
-> done    
-> echo $MP    
-> `/cluster/bld/grads-2.0.2/bin/stnmap` -i epa.ctl |grep Invalid    
-> cd ..    
-> done    
+cd 'con'$MP    
+ln -f ../cwb_epa.csv cwb_epa.csv    
+FILE=10$MP"_Hs.S.grd02"    
+export YN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 1-2\`    
+export MN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 3-4\`    
+export DN=\``pick` $FILE|grep dates|awk '{print }'|cut -c 5-6\`    
+export HN=\``pick` $FILE|grep times|awk '{print }'|cut -c 1-2\`    
+export MON=\`[`name_of_month`](https://github.com/sinotec2/camxruns/blob/master/name_of_month) $MN\`    
+`ovm2grads` > ovm2grds.result    
+export TIM=\`cat ovm2grds.result|tail -n1|awk '{print }'\`    
+export frq=\`cat ovm2grds.result|tail -n1|awk '{print }'\`    
+test $TIM -eq 746 && TIM="745"    
+cp ../[epa.ctl.BLK](https://github.com/sinotec2/camxruns/blob/master/epa.ctl.BLK) epa.ctl    
+for cmd in "s/YN/"$YN/ "s/MON/"$MON/ "s/DN/"$DN/ "s/HN/"$HN/ "s/TIM/"$TIM/ "s/frq/"$frq/ ;do    
+sed -i $cmd epa.ctl    
+done    
+echo $MP    
+`/cluster/bld/grads-2.0.2/bin/stnmap` -i epa.ctl |grep Invalid    
+cd ..    
+done    
 
-Since the month name in GrADS is in 3-digit form (jan, feb,... dec), we need a tiny tool [`name_of_month`](https://github.com/sinotec2/camxruns/blob/master/name_of_month) to do the transformations.
+由於GrADS程式內的月份表示方式是3碼(jan, feb,... dec)必須另建立一對照關係的小程式[`name_of_month`](https://github.com/sinotec2/camxruns/blob/master/name_of_month)來進行轉換。
 
 ####[spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK)    
-The following assignment of air quality species is substituted by calling script.    
+在gs模版中第3行有變數****spe****必須先行替換，這樣才能繪製不同空氣品質項目的時序圖。        
 > 3 SPE=****spe****    
 
-**spe** may be so2 cmo ozn pmt nox p25 no2 voc, according to epa.ctl variance names.    
+****spe**** 可以置換成 so2 cmo ozn pmt nox p25 no2 voc等等，配合epa.ctl檔案內的變數名稱而定。    
+
 ####spec_all    
-Script for seccessive generation of time series plots of air quality.    
+此批次檔繪製全年各月、所有污染項目之時序圖，並將其編排成pdf檔案：    
 > for i in {01..12};do    
 > cd con$i    
 > export MON=\``name_of_month` $i\`    
