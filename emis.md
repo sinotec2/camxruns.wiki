@@ -5,7 +5,7 @@
 ####(一)	[voc-a.f](https://github.com/sinotec2/camxruns/blob/master/voc-a.f)    
 由面源的NSC找到[SPECIATE](https://www3.epa.gov/ttnchie1/software/speciate/)資料庫中的[profile number](https://github.com/sinotec2/camxruns/blob/master/V_PROFIL.TAB)(指定關係在[ASSIGN-A.txt](https://github.com/sinotec2/camxruns/blob/master/ASSIGN-A.TXT)檔案中設定),計算[各成分](https://github.com/sinotec2/camxruns/blob/master/V_PROFIL.TXT)的莫耳排放量，轉換為[碳鍵成分](https://github.com/sinotec2/camxruns/blob/master/CBM.DAT)，最後彙總結果為3Km解析度網格化之排放量檔案，共有13項模式所需物質，檔案將在[emteds.f](https://github.com/sinotec2/camxruns/wiki/emis/_edit#%E4%B8%89--emtedsf)中予以合併。    
 ####(二)	[pol-l.f](https://github.com/sinotec2/camxruns/blob/master/voc-l.fhttps://github.com/sinotec2/camxruns/blob/master/pol-l.f)及[voc-l.f](https://github.com/sinotec2/camxruns/blob/master/voc-l.f)    
-分別計算SCNP與VOCs成分之排放量，並且存留道路種類之標籤，以套用不同的時間變化。若是要對不同縣市、車種進行管制，須在此階段計算。最後同樣也彙總為3Km解析度網格化道路上之排放量檔案，其結果檔案也將在[emteds.f](https://github.com/sinotec2/camxruns/wiki/emis/_edit#%E4%B8%89--emtedsf)中予以合併。。    
+分別計算SCNP與VOCs成分之排放量，並且存留道路種類之標籤，以套用不同的時間變化。若是要對不同縣市、車種進行管制，須在此階段計算。最後同樣也彙總為3Km解析度網格化道路上之排放量檔案，其結果檔案也將在[emteds.f](https://github.com/sinotec2/camxruns/wiki/emis/_edit#%E4%B8%89--emtedsf)中予以合併。    
 #####(三)	[emteds.f](https://github.com/sinotec2/camxruns/blob/master/emteds.f)    
 整併面源(與生物源-有季節性)、線源以及地面點源之排放量(在[emteds.inp](https://github.com/sinotec2/camxruns/blob/master/emteds.inp)檔案內指定檔名路徑)，並按81/27/9/3公里解析度輸出成fortBE.113(粗網格)~fortBE.113(細網格)。縣市與特定區域關閉敏感性的排放量檔案之處理，將在此處進行，各類型污染源的時間變化特性，也在整併前加入。    
 ####二、	TEDS點源資料庫系統的轉換    
