@@ -24,19 +24,34 @@ camxproj.txt也必須和資料檔在同一個目錄下，VERDI在讀資料的時
 (三)	求得左下角原點之UTM值。    
 (四)	已知UTM，扣除原點UTM，再除以網格間距，即為LAMBERT系統的位置。    
 ####四、	REAS資料之轉換    
-REAS 提供了東亞地區空污排放之推估結果，以經緯度0.5X0.5的解析度，儲存各年度高估(Predicted Failure Case PFC)、低估(Predicted Successful Case PSC)與中估值(reference)等三種情境，排放量項目則包括了SO2等26項 ，排放量的單位則為公噸/年。    
+[REAS](https://www.nies.go.jp/REAS/) 提供了東亞地區空污排放之推估結果，以經緯度0.5X0.5的解析度，儲存各年度高估(Predicted Failure Case PFC)、低估(Predicted Successful Case PSC)與中估值(reference)等三種情境，排放量項目則包括了SO2等26項 ，排放量的單位則為公噸/年。    
+以SO2為例，其[2010年中估值](http://www.jamstec.go.jp/frsgc/research/d4/grid/future/SO2/SO2_EM_TOTAL_2010_REF.0.5x0.5.gz)的表頭如下表範例：    
+>10    
+SO2 emission on 0.5 degree by 0.5 degree grid    
+SO2_EM_TOTAL_2010_REF.0.5x0.5    
+SO2[t/yr],2010,annual,0.5 degree by 0.5 degree    
+Total (Asian region)    
+min : 0.1342E-05 max : 0.9772E+06 sum : 0.5017E+08    
+**Format:2F8.2,E14.7(longitude id, latitude id, annual emission value)**    
+Comments    
+  This file was created for FRCGC/RIHN.    
+  Contact tohara@nies.go.jp;kurokawa@fip.fujitsu.com    
+
+讀取程式(寫出SURFER .grd檔以及台灣地區範圍點之座標，後者會用到[dict.txt](https://github.com/sinotec2/camxruns/blob/master/dict.txt))，可以參考[readSOx.f](https://github.com/sinotec2/camxruns/blob/master/readSOx.f)    
 (一)	網格系統之轉換    
-REAS資料含蓋東亞大部份地區(from 50oN to 10oS in latitude and from 60oE to 150oE in longitude)然而畢竟不是模式所用的網格系統，需要進行轉換。    
-由於CAMx模式的網格系統嚴守母網格的界限，不允許以母網格三分之一~二格之起始點，因此必須以MM5的座標系統為主要的架構。先以read3等工具，將TERRAIN.DOMAN?內容讀成格點經緯度檔案 ，再依序以每格點為中心，搜尋半徑1度範圍內的REAS格點，並以距離平方反比加權平均，內插出MM5格點的排放量 ，以備CAMx可以讀取。    
+REAS資料含蓋東亞大部份地區(from 50oN to 10oS in latitude and from 60oE to 150oE in longitude)以經緯度座標，TEDS座標則以TWD97-TM2 121中央經線為該網格點左下角座標。CAMx則考量整合東亞排放量，選擇LCP座標系統。因此TEDS須進行座標平移，REAS也須整併。在台灣地區部分，以TEDS資料庫數據取代。
+由於CAMx模式的網格系統嚴守母網格的界限，不允許以母網格三分之一~二格之起始點，因此必須以MM5的座標系統為主要的架構。先以[`readv3`](http://www2.mmm.ucar.edu/mm5/On-Line-Tutorial/utilities/utilities1.htm)等工具，將TERRAIN.DOMAN?內容讀成CAMx格點經緯度檔案，再依序先定位REAS網格中心點之座標，定位出其在9 Km CAMx網格系統之位置，以直角座標系統格線切割分配REAS不規則形之網格排放量，再漸次合併到27~81Km網格系統。如此不但可以保持質量守衡，不同層次之網格系統，也不會發生變形與排放量空間分布型態有不一致的情形發生。    
+由於REAS沒有點源數據，乃取網格總排放量之部分設為點源排放，按SO2/NO2之合計排放量賦予典型煙囪高度 及其他排放數據，以增加大型污染源跨域傳輸之能力。        
 (二)	排放量及位置的繪圖與確認    
-繪圖時須先將前述txt文字檔，接以surfer進行class-post，可以達到最直接的效果。也可以寫成netcdf檔案，再應用軟體繪圖。    
+繪圖時須先將前述REAS整併過後的txt文字檔，接以surfer進行class-post，可以達到最直接的效果。    
+也可以寫成netCDF檔案，再應用其他可以接受nc格式之軟體繪圖。轉接程式可以參考[txt-nc.f]。(https://github.com/sinotec2/camxruns/commit/eea89ac46180993451881b4f011e9c109fc8ce5c)    
 由於terr?.dat乃以台灣為子午線，為一等間距網格之扇形區域，然而在[meteoInfo](https://github.com/sinotec2/camxruns/wiki/emis/_edit#%E5%9B%9B--meteoinfo)的繪圖過程中，卻僅以最左側經線為指北之子午線，因此圖形發生旋轉，且4層巢狀網格系統偏轉的幅度各不相同。        
 (三)	VOCs的轉換    
 CB6的VOCs物質成份較之前為多，大多可以直接對應REAS的排放物種。26種排放物質中，僅有丙烷、丁烷、其他烷(假設為丁烷)等，為3PAR/4PAR，丙烯為1PAR+1OLE。其他醛假設0.8的乙醛及0.2的甲醛。    
 對照表同樣以疏鬆矩陣記憶其對照關係。由於此轉換並不會做很多次，同時txt的順序內容也不致改善，因此以一csv記錄此疏鬆矩陣內容。    
-(四)	轉換為CAMx排放檔(UAM avrg格式)    
-由於CAMx模擬範圍為MM5各階段巢狀網格之一部份，因此其原點與NX/NY等參數須先完成mm5tocamx之後再讀取d?.in按照試誤結果之內容設定。MM5可以接受母網格之1/3~2/3格作為開始，然而CAMx卻不接受，會損失1~2格(如第3層Y方向、或第4層的X方向)。    
-如前所述，CAMx4+版本已經將檔案表頭的字元設為character*4，因此程式要記得進行修正。    
+(四)	轉換為CAMx排放檔([UAM格式](https://github.com/sinotec2/camxruns/wiki/CAMx(UAM)%E7%9A%84%E6%AA%94%E6%A1%88%E6%A0%BC%E5%BC%8F))     
+由於REAS只有東亞、華南及福建等三層網格，先利用[`ems1-3`](https://github.com/sinotec2/camxruns/commit/8cdc931c0d808f7cc1b5295be1061a63acf1d8fb)將其轉成CAMx排放檔，待TEDS處理好了之後([emteds.f](https://github.com/sinotec2/camxruns/wiki/emis/_edit#%E4%B8%89--emtedsf))，再以[`ems1-4`](https://github.com/sinotec2/camxruns/commit/fb6076fc4af79025b64dac2243e3fb18fef4574b)程式予以整併。    
+
 ####五、	排放量之顯示及確認    
 排放量雖然是二維具有時間變化之資料檔，其維度相對單純，然而因為物質種類非常龐雜，同時也有不同來源(一般要求點、線、面源區分，就個案可能會探討特定污染源種類之排放量分布)，在顯示上並不是很容易。實務上可以使用SURFER、MeteoInfo以及VERDI進行處理與展示，說明如下：    
 #####(一)	CAMxDESK    
