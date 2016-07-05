@@ -7,7 +7,7 @@
 ####(二)	[pol-l.f](https://github.com/sinotec2/camxruns/blob/master/voc-l.fhttps://github.com/sinotec2/camxruns/blob/master/pol-l.f)及[voc-l.f](https://github.com/sinotec2/camxruns/blob/master/voc-l.f)    
 分別計算SCNP與VOCs成分之排放量，並且存留道路種類之標籤，以套用不同的時間變化。若是要對不同縣市、車種進行管制，須在此階段計算。最後同樣也彙總為3Km解析度網格化道路上之排放量檔案，其結果檔案也將在[emteds.f](https://github.com/sinotec2/camxruns/wiki/emis/_edit#%E4%B8%89--emtedsf)中予以合併。    
 #####(三)	[emteds.f](https://github.com/sinotec2/camxruns/blob/master/emteds.f)    
-整併面源(與生物源-有季節性)、線源以及地面點源之排放量(在[emteds.inp](https://github.com/sinotec2/camxruns/blob/master/emteds.inp)檔案內指定檔名路徑)，並按81/27/9/3公里解析度輸出成fortBE.113(粗網格)~fortBE.113(細網格)。縣市與特定區域關閉敏感性的排放量檔案之處理，將在此處進行，各類型污染源的時間變化特性，也在整併前加入。    
+整併面源(與生物源-有季節性)、線源以及地面點源之排放量(在[emteds.inp](https://github.com/sinotec2/camxruns/blob/master/emteds.inp)檔案內指定檔名路徑)，並按81/27/9/3公里解析度輸出成fortBE.113(粗網格)~fortBE.413(細網格)。縣市與特定區域關閉敏感性的排放量檔案之處理，將在此處進行，各類型污染源的時間變化特性，也在整併前加入。    
 ####二、	TEDS點源資料庫系統的轉換    
 點源的處理相對較為單純，先將TEDS改成ASCII的TXT檔，再使用pt-emis.f程式處理即可。其結果包括fortBE.14(CAMx的輸入檔)、GRNDPOIN.BIN地面點源(emteds的輸入檔)、PTSOURCE.BIN(基準排放量的暫存檔，可用以添加或減少污染源)，以及PT-CAMX.dat (SURFER貼圖用)。    
 點源亦可以用到空污費排放量 ，目前只有S/N，其處理包括CEMS、檢測與係數法三者，有不同的時間變化頻率。目前尚未使用空污費VOCs排放量的程式。    
