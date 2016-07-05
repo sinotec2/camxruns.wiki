@@ -44,11 +44,11 @@ REAS資料含蓋東亞大部份地區(from 50oN to 10oS in latitude and from 60o
 由於REAS沒有點源數據，乃取網格總排放量之部分設為點源排放，按SO2/NO2之合計排放量賦予典型煙囪高度 及其他排放數據，以增加大型污染源跨域傳輸之能力。        
 (二)	排放量及位置的繪圖與確認    
 繪圖時須先將前述REAS整併過後的txt文字檔，接以surfer進行class-post，可以達到最直接的效果。    
-也可以寫成netCDF檔案，再應用其他可以接受nc格式之軟體繪圖。轉接程式可以參考[txt-nc.f]。(https://github.com/sinotec2/camxruns/commit/eea89ac46180993451881b4f011e9c109fc8ce5c)    
+也可以寫成netCDF檔案，再應用其他可以接受nc格式之軟體繪圖。轉接程式可以參考[txt-nc.f](https://github.com/sinotec2/camxruns/commit/eea89ac46180993451881b4f011e9c109fc8ce5c)。    
 由於terr?.dat乃以台灣為子午線，為一等間距網格之扇形區域，然而在[meteoInfo](https://github.com/sinotec2/camxruns/wiki/emis/_edit#%E5%9B%9B--meteoinfo)的繪圖過程中，卻僅以最左側經線為指北之子午線，因此圖形發生旋轉，且4層巢狀網格系統偏轉的幅度各不相同。        
 (三)	VOCs的轉換    
 CB6的VOCs物質成份較之前為多，大多可以直接對應REAS的排放物種。26種排放物質中，僅有丙烷、丁烷、其他烷(假設為丁烷)等，為3PAR/4PAR，丙烯為1PAR+1OLE。其他醛假設0.8的乙醛及0.2的甲醛。    
-對照表同樣以疏鬆矩陣記憶其對照關係。由於此轉換並不會做很多次，同時txt的順序內容也不致改善，因此以一csv記錄此疏鬆矩陣內容。    
+對照表同樣以疏鬆矩陣記憶其對照關係。由於此轉換並不會做很多次，同時txt的順序內容也不致改善，因此以一[csv](https://github.com/sinotec2/camxruns/blob/master/REAS-CB06.csv)記錄此疏鬆矩陣內容。    
 (四)	轉換為CAMx排放檔([UAM格式](https://github.com/sinotec2/camxruns/wiki/CAMx(UAM)%E7%9A%84%E6%AA%94%E6%A1%88%E6%A0%BC%E5%BC%8F))     
 由於REAS只有東亞、華南及福建等三層網格，先利用[`ems1-3`](https://github.com/sinotec2/camxruns/commit/8cdc931c0d808f7cc1b5295be1061a63acf1d8fb)將其轉成CAMx排放檔，待TEDS處理好了之後([emteds.f](https://github.com/sinotec2/camxruns/wiki/emis/_edit#%E4%B8%89--emtedsf))，再以[`ems1-4`](https://github.com/sinotec2/camxruns/commit/fb6076fc4af79025b64dac2243e3fb18fef4574b)程式予以整併。    
 
@@ -59,7 +59,7 @@ CB6的VOCs物質成份較之前為多，大多可以直接對應REAS的排放物
 #####(二)	SURFER    
 最後報告品質之製圖，還是以SURFER為主力，不論是UTM或者是經緯度都可以良好顯示。只是投影座標若是非等間距，可能在class-post顯示時會呈現非密合的扇形分布，不會自行校正。    
 #####(三)	[VERDI](https://www.cmascenter.org/verdi/)    
-可以直接讀取地面源.avrg格式，因此可以做為偵錯使用，點源檔案則須進行檔案格式轉換。由於可以選擇以線性、對數、或非等間距方式繪圖，可以簡省調整排放量間距的時間，同時掌握高值、中值、以及低排放量的數據品質。一般排放量數據大多以RASTER圖型方式呈現，在VERDI軟體稱之為TILE GRAPH。    
+可以直接讀取CAMX地面源([UAM]格式(https://github.com/sinotec2/camxruns/wiki/CAMx(UAM)%E7%9A%84%E6%AA%94%E6%A1%88%E6%A0%BC%E5%BC%8F))，因此可以做為偵錯使用，點源檔案則須進行檔案格式轉換。由於可以選擇以線性、對數、或非等間距方式繪圖，可以簡省調整排放量間距的時間，同時掌握高值、中值、以及低排放量的數據品質。一般排放量數據大多以RASTER圖型方式呈現，在VERDI軟體稱之為TILE GRAPH。    
 #####(四)	[MeteoInfo](http://www.meteothinker.com/)    
 該系統以LATLON相等度數之座標系統為主，其餘系統會有偏斜或旋轉，繪圖過程中，僅以最左側經線為指北之子午線，因此圖形發生旋轉，且4層巢狀網格系統偏轉的幅度各不相同，不適合不同層次巢狀網格的套疊。因此最好方式是處理成.grd檔，再運用其強大的圖層功能，做一整合的展現。    
 ####參考文獻    
