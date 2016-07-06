@@ -50,7 +50,7 @@ REAS資料含蓋東亞大部份地區(from 50oN to 10oS in latitude and from 60o
 CB6的VOCs物質成份較之前為多，大多可以直接對應REAS的排放物種。26種排放物質中，僅有丙烷、丁烷、其他烷(假設為丁烷)等，為3PAR/4PAR，丙烯為1PAR+1OLE。其他醛假設0.8的乙醛及0.2的甲醛。    
 對照表同樣以疏鬆矩陣記憶其對照關係。由於此轉換並不會做很多次，同時txt的順序內容也不致改善，因此以一[csv](https://github.com/sinotec2/camxruns/blob/master/REAS-CB06.csv)記錄此疏鬆矩陣內容。    
 (四)	轉換為CAMx排放檔([UAM格式](https://github.com/sinotec2/camxruns/wiki/CAMx(UAM)%E7%9A%84%E6%AA%94%E6%A1%88%E6%A0%BC%E5%BC%8F))     
-由於REAS只有東亞、華南及福建等三層網格，先利用[`ems1-3`](https://github.com/sinotec2/camxruns/commit/8cdc931c0d808f7cc1b5295be1061a63acf1d8fb)將其轉成CAMx排放檔，待TEDS處理好了之後([emteds.f](https://github.com/sinotec2/camxruns/wiki/emis/_edit#%E4%B8%89--emtedsf))，再以[`ems1-4`](https://github.com/sinotec2/camxruns/commit/fb6076fc4af79025b64dac2243e3fb18fef4574b)程式予以整併。    
+由於REAS只有東亞、華南及福建等三層網格，先利用[`ems1-3`](https://github.com/sinotec2/camxruns/commit/8cdc931c0d808f7cc1b5295be1061a63acf1d8fb)將其轉成CAMx排放檔，待TEDS處理好了之後([emteds.f](https://github.com/sinotec2/camxruns/wiki/emis#%E4%B8%89--emtedsf)，再以[`ems1-4`](https://github.com/sinotec2/camxruns/commit/fb6076fc4af79025b64dac2243e3fb18fef4574b)程式予以整併。    
 
 ####五、	排放量之顯示及確認    
 排放量雖然是二維具有時間變化之資料檔，其維度相對單純，然而因為物質種類非常龐雜，同時也有不同來源(一般要求點、線、面源區分，就個案可能會探討特定污染源種類之排放量分布)，在顯示上並不是很容易。實務上可以使用SURFER、MeteoInfo以及VERDI進行處理與展示，說明如下：    
