@@ -77,3 +77,5 @@ etime Real 結束時間 (e.g., 1:30 PM = 13.5)
 ione: Integer =1(格式確認用)
 namvar: character*4(10,nvar) array變數名稱    
 var: Real, 數據陣列    
+
+##適用CAMx(UAM)格式之小工具
