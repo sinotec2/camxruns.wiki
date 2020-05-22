@@ -1,6 +1,6 @@
 
 ***
-##`newCAMx.bs`    
+## `newCAMx.bs`    
 The following script will help doing the monthly excecutions of CAMx. The script is with 4 arguments:    
 1.0 or 1 for restart CAMx(if 0, CAMx will begins from an clean status, if 1 is the case, last month results.)    
 2.beginning year (2 digits)    
