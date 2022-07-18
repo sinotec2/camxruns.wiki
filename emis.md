@@ -62,7 +62,7 @@ CB6的VOCs物質成份較之前為多，大多可以直接對應REAS的排放物
 ### (二)	SURFER    
 最後報告品質之製圖，還是以SURFER為主力，不論是UTM或者是經緯度都可以良好顯示。只是投影座標若是非等間距，可能在class-post顯示時會呈現非密合的扇形分布，不會自行校正。    
 ### (三)	[VERDI](https://www.cmascenter.org/verdi/)    
-可以直接讀取CAMX地面源([UAM]格式(https://github.com/sinotec2/camxruns/wiki/CAMx(UAM)%E7%9A%84%E6%AA%94%E6%A1%88%E6%A0%BC%E5%BC%8F))，因此可以做為偵錯使用，點源檔案則須進行檔案格式轉換。由於可以選擇以線性、對數、或非等間距方式繪圖，可以簡省調整排放量間距的時間，同時掌握高值、中值、以及低排放量的數據品質。一般排放量數據大多以RASTER圖型方式呈現，在VERDI軟體稱之為TILE GRAPH。    
+可以直接讀取CAMX地面源([UAM格式](https://github.com/sinotec2/camxruns/wiki/CAMx(UAM)%E7%9A%84%E6%AA%94%E6%A1%88%E6%A0%BC%E5%BC%8F))，因此可以做為偵錯使用，點源檔案則須進行檔案格式轉換。由於可以選擇以線性、對數、或非等間距方式繪圖，可以簡省調整排放量間距的時間，同時掌握高值、中值、以及低排放量的數據品質。一般排放量數據大多以RASTER圖型方式呈現，在VERDI軟體稱之為TILE GRAPH。    
 ### (四)	[MeteoInfo](http://www.meteothinker.com/)    
 該系統以LATLON相等度數之座標系統為主，其餘系統會有偏斜或旋轉，繪圖過程中，僅以最左側經線為指北之子午線，因此圖形發生旋轉，且4層巢狀網格系統偏轉的幅度各不相同，不適合不同層次巢狀網格的套疊。因此最好方式是處理成.grd檔，再運用其強大的圖層功能，做一整合的展現。    
 ## 參考文獻    
