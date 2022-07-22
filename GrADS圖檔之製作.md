@@ -1,7 +1,7 @@
+- [English here](https://github.com/sinotec2/camxruns/wiki/GrADS-diagrams-of-camxruns)
 - [等值圖(avrg2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#shaded-diagramavrg2grads-jobs)    
 - [時序圖(ovm2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#time-series-diagramovm2grads-jobs)    
 - [散布圖(ovm2grads_scat)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#scatter-diagramovm2grads_scat)    
-- [English here]()
 
 ---
 
