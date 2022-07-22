@@ -1,22 +1,23 @@
-*      [shaded diagram(avrg2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#shaded-diagramavrg2grads-jobs)    
-*      [time series diagram(ovm2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#time-series-diagramovm2grads-jobs)    
-*      [scatter diagram(ovm2grads_scat)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#scatter-diagramovm2grads_scat)    
-*      [Chinese here]()
+- [shaded diagram(avrg2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#shaded-diagramavrg2grads-jobs)    
+- [time series diagram(ovm2grads jobs)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#time-series-diagramovm2grads-jobs)    
+- [scatter diagram(ovm2grads_scat)](https://github.com/sinotec2/camxruns/wiki/GrAds-diagrams-of-camxruns#scatter-diagramovm2grads_scat)    
+- [Chinese here]()
 
 ***
 
-###shaded diagram(avrg2grads jobs)
+### shaded diagram(avrg2grads jobs)
 This tool transforms the CAMx AVRG formatted output file into the GrADS .dat file and correlative .ctl file.   
-####[avrg2grads.f](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.f)    
+#### [avrg2grads.f](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.f)    
 The arguments for avrg2grads are AVRG(CAMx result) NSPEC(# of spec in AVRG) HR(average hours in .ctl)   
-####[avrg2grads.gs](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.gs)    
+#### [avrg2grads.gs](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.gs)    
 It's a GrADS script with 3 arguments.   
 1.    the .dat(.ctl) file name root    
 2.    the speciese name(accordace with .ctl file)    
 3.    the plotting date(01~31)    
-####batch mode usage   
+#### batch mode usage   
 The batch mode usage of avrg2grads and relavent [avrg2grads.gs](https://github.com/sinotec2/camxruns/blob/master/avrg2grads.gs) such as:
 
+```bash
 >for i in 5 6;do   
 `avrg2grads` 1309_Hs.S.grd02LD $i 24;   
 done   
@@ -25,23 +26,27 @@ done
        `grads` -p -b -c 'run ../avrg2grads.gs '$a' O3 31';    
        mv 31DEC2010O3.png 31DEC2010O3_$i.png;    
    done   
-
-####convert and merge PNG's
+```
+#### convert and merge PNG's
 The resultant files are in PNG format and may convert and merge into pdf format by using commands:
+
+```bash
 > `$convert $j.png $j.pdf`    
 > `$pdf_all "$j" $MON$spe`    
+```
 
 where `convert` is the linux kernel command and [`pdf_all`](https://github.com/sinotec2/camxruns/blob/master/pdf_all) is the pdf_merging script.   
 
-###time series diagram(ovm2grads jobs)    
+### time series diagram(ovm2grads jobs)    
 Time series of air quality observation and simulation pairs    
-####[ovm2grads.f](https://github.com/sinotec2/camxruns/blob/master/ovm2grads.f)    
+#### [ovm2grads.f](https://github.com/sinotec2/camxruns/blob/master/ovm2grads.f)    
 
-####successive excution(ovm2grads_all)    
-*    Using [`pick`](https://github.com/sinotec2/camxruns/blob/master/pick_avrg.f) to get the beginning and ending time/date and pass them into GrADS .ctl file.    
-*    `/cluster/bld/grads-2.0.2/bin/stnmap` is version and machine dependent
-*    after the epa.ctl file is done, `spec_all` must be used to generate the time series diagrams.    
+#### successive excution(ovm2grads_all)    
+- Using [`pick`](https://github.com/sinotec2/camxruns/blob/master/pick_avrg.f) to get the beginning and ending time/date and pass them into GrADS .ctl file.    
+- `/cluster/bld/grads-2.0.2/bin/stnmap` is version and machine dependent
+- after the epa.ctl file is done, `spec_all` must be used to generate the time series diagrams.    
 
+```bash
 > for MP in {01..12};do    
 > cd 'con'$MP    
 > ln -f ../cwb_epa.csv cwb_epa.csv    
@@ -63,16 +68,21 @@ Time series of air quality observation and simulation pairs
 > `/cluster/bld/grads-2.0.2/bin/stnmap` -i epa.ctl |grep Invalid    
 > cd ..    
 > done    
+```
 
 Since the month name in GrADS is in 3-digit form (jan, feb,... dec), we need a tiny tool [`name_of_month`](https://github.com/sinotec2/camxruns/blob/master/name_of_month) to do the transformations.
 
-####[spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK)    
+#### [spec.gs](https://github.com/sinotec2/camxruns/blob/master/spec.gs.BLK)    
 The following assignment of air quality species is substituted by calling script.    
-> 3 SPE=****spe****    
 
+```bash
+> 3 SPE=****spe****    
+```
 **spe** may be so2 cmo ozn pmt nox p25 no2 voc, according to epa.ctl variance names.    
-####spec_all    
+#### spec_all    
 Script for seccessive generation of time series plots of air quality.    
+
+```bash
 > for i in {01..12};do    
 > cd con$i    
 > export MON=\``name_of_month` $i\`    
@@ -91,14 +101,16 @@ Script for seccessive generation of time series plots of air quality.
 > done    
 > cd ..    
 > done    
-
-###scatter diagram(ovm2grads_scat)    
+```
+### scatter diagram(ovm2grads_scat)    
 Scatter diagram of air quality observation and simulation pairs are plotted as X and Y variables respectively. The data flow is very similar to `ovm2grads`, but slightly different in the output files. The grads data files (.dat) for species may be different in length due to missing data. Since the time sequence is not mentioned in plotting process, only data values are output. The variance name is stored in the file name(both .dat and .ctl files)    
-####ovm2grads_scat.f    
+#### ovm2grads_scat.f    
 Each species of air quality is stored into specific output files which names are such as ovm2grads_**SPE**.dat and scat_**SPE**.ctl, where **SPE** may be SO2, CMO ... or NMH.    
-####scat.gs
+#### scat.gs
 Slightly different as spec.gs in structure, the **spe** is looping for different species names in the .gs not in script. Only name of month is substituted. The following generic script is controlling the plotting process.    
-####scat_all    
+#### scat_all    
+
+```bash
 >[kuang@master con10]$ cat ../scat_all    
 for mn in {01..12};do    
 cd con$mn    
@@ -117,5 +129,5 @@ done
 cd ..    
 done    
 pdf_all "con??/scat???" scat
-
+```
 
